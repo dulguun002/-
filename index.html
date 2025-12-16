@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Интернэт номын дэлгүүр</title>
+
+  <style>
+    h1{
+      text-align: center;
+      font-size: 25px;
+      color:#edd6f5;
+    }
+    p{
+      text-align: center;
+      font-size: 18px;
+      color:#edd6f5;
+    }
+    :root{
+      --page-pink: #ffebff;
+      --panel-plum: #8e44ad;
+      --input-bg: rgba(255,255,255,0.9);
+    }
+    html,body{
+      height:100%;
+      margin:0;
+      font-family:Arial,sans-serif;
+      background:var(--page-pink);
+    }
+    .wrap{
+      min-height:100%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:20px;
+    }
+    .panel{
+      width:500px;
+      background:var(--panel-plum);
+      border-radius:12px;
+      box-shadow:0 6px 18px rgba(0,0,0,0.15);
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      color:#fff;
+      padding:30px;
+      box-sizing:border-box;
+    }
+    h2{
+      margin:0 0 24px;
+      font-size:28px;
+      letter-spacing:1px;
+    }
+    .field{
+      width:100%;
+      margin-bottom:14px;
+    }
+    input{
+      width:100%;
+      padding:12px 14px;
+      border-radius:8px;
+      border:none;
+      outline:none;
+      background:var(--input-bg);
+      font-size:15px;
+      box-sizing:border-box;
+    }
+    button{
+      width:100%;
+      padding:12px;
+      border-radius:8px;
+      border:none;
+      background:#6f2d86;
+      color:#fff;
+      font-size:16px;
+      cursor:pointer;
+      margin-top:8px;
+    }
+    .msg{
+      margin-top:12px;
+      font-weight:600;
+    }
+    a{
+        text-decoration: none;
+        color: #fff;
+    }
+    .reg-btn a{
+      text-decoration: none;
+      color: white;
+      display: block;
+      width: 100%;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <div class="panel">
+      <h1>Сайн байна уу?</h1>
+      <p>Манай интернет номын сайтад тавтай морилно уу!</p>
+      <h2>Нэвтрэх</h2>
+
+      <div class="field">
+        <input id="username" type="text" placeholder="Нэвтрэх нэр">
+      </div>
+
+      <div class="field">
+        <input id="password" type="password" placeholder="Нууц үг">
+      </div>
+
+      <button id="loginBtn">Нэвтрэх</button>
+
+      <button class="reg-btn">
+      <a href="нэвтрэх.html">Бүртгүүлэх</a>
+    </button>
+
+      <div id="result" class="msg"></div>
+    </div>
+  </div>
+
+  <script>
+  document.getElementById('loginBtn').addEventListener('click', function() {
+      const username = document.getElementById('username').value.trim();
+      const password = document.getElementById('password').value.trim();
+      const result = document.getElementById('result');
+
+      // ✅ 5 тэмдэгт шалгах
+      if (username.length !== 5 || password.length !== 5) {
+          result.textContent = 'Нэвтрэх нэр болон нууц үг хоёулаа 5 тэмдэгттэй байх ёстой';
+          return;
+      }
+
+      const users = JSON.parse(localStorage.getItem('users') || '{}');
+
+      if (users[username] && users[username] === password) {
+          result.textContent = 'Амжилттай нэвтэрлээ ✅';
+          setTimeout(() => {
+              window.location.href = "нэвтрэх.html";
+          }, 1000);
+      }
+  });
+  </script>
+</body>
+</html>
+Та илгээсэн
+<script>
+  document.getElementById('loginBtn').addEventListener('click', function() {
+      const username = document.getElementById('username').value.trim();
+      const password = document.getElementById('password').value.trim();
+      const result = document.getElementById('result');
+
+      // ✅ Зөвхөн 1234 шалгана
+      if (username === '1234' && password === '1234') {
+          result.textContent = 'Амжилттай нэвтэрлээ ✅';
+          setTimeout(() => {
+              window.location.href="нүүр.html";
+          }, 1000);
+      } else {
+          result.textContent = 'Нэвтрэх нэр эсвэл нууц үг буруу ❌';
+      }
+  });
+</script>

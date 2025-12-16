@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Нүүр хуудас</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #ffebff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      flex-direction: column;
+      color: #8e44ad;
+    }
+    h1 {
+      font-size: 36px;
+      margin-bottom: 20px;
+    }
+    input, button {
+      padding: 10px;
+      margin: 5px 0;
+      border-radius: 8px;
+      border: none;
+      font-size: 16px;
+      width: 250px;
+      box-sizing: border-box;
+      text-align: center;
+    }
+    button {
+      background: #6f2d86;
+      color: white;
+      cursor: pointer;
+    }
+    a {
+      text-decoration: none;
+      color: white;
+      background: #6f2d86;
+      padding: 12px 24px;
+      border-radius: 8px;
+      margin-top: 10px;
+    }
+    .msg {
+      margin-top: 10px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <h1>Тавтай морилно уу!</h1>
+  <p>Манай интернет номын дэлгүүрт амжилттай нэвтэрлээ.</p>
+
+  <div>
+    <br><input id="username" type="text" placeholder="Нэвтрэх нэр"></br>
+    <br><input id="password" type="password" placeholder="Нууц үг"></br>
+    <br><input id="address" type="text" placeholder="Гэрийн хаяг">
+    <br><button id="saveBtn">Хадгалах</button>
+    <div class="msg" id="msg"></div>
+  </div>
+
+  <a href="veb.html">Буцах</a>
+
+  <script>
+    // LocalStorage-д хадгалах
+    document.getElementById('saveBtn').addEventListener('click', function(){
+        const username = document.getElementById('username').value.trim();
+        const password = document.getElementById('password').value.trim();
+        const address = document.getElementById('address').value.trim();
+
+        if(!username || !password || !address){
+            document.getElementById('msg').textContent = "Бүх талбарыг бөглөнө үү";
+            return;
+        }
+
+        // Хэрэглэгчийн мэдээллийг LocalStorage-д хадгалах
+        let users = JSON.parse(localStorage.getItem('users') || '{}');
+        users[username] = { password, address };
+        localStorage.setItem('users', JSON.stringify(users));
+
+        document.getElementById('msg').textContent = "Мэдээлэл амжилттай хадгалагдлаа";
+    });
+  </script>
+</body>
+</html>

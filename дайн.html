@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8">
+  <title>Номын дэлгүүр</title>
+  <style>
+    * { box-sizing: border-box; font-family: Arial, sans-serif; margin: 0; }
+    body { background: #fff; color: #222; }
+
+    /* TOP BAR */
+    .top-bar {
+      background: #ff00ea;
+      padding: 6px 40px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      color: #fff;
+    }
+    .location-box { position: relative; cursor: pointer; }
+    .location-dropdown {
+      display: none;
+      position: absolute;
+      top: 20px;
+      left: 0;
+      background: #fff;
+      color: #000;
+      border: 1px solid #ddd;
+      padding: 10px;
+      width: 180px;
+      z-index: 20;
+    }
+    .location-box:hover .location-dropdown { display: block; }
+
+    /* HEADER */
+    .header {
+      padding: 20px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .logo { font-size: 26px; font-weight: bold; color: red; }
+    .logo span { color: #000; }
+    .cart { position: relative; cursor: pointer; font-size: 14px; }
+    .cart sup { color: red; font-weight: bold; }
+    .cart-dropdown {
+      display: none;
+      position: absolute;
+      right: 0;
+      top: 35px;
+      background: #fff;
+      border: 1px solid #ddd;
+      padding: 10px;
+      width: 250px;
+      z-index: 50;
+    }
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 5px;
+    }
+    .cart-item button {
+      background: red;
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      padding: 0 5px;
+    }
+
+    /* NAV */
+    .nav {
+      padding: 12px 40px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+      font-weight: bold;
+      color:#ff01c8;
+      border-bottom: 1px solid #eee;
+    }
+    .nav a, .dropdown-btn {
+      margin-right: 15px;
+      color:#ff01c8;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .dropdown-area { position: relative; display: inline-block; }
+    .dropdown-box {
+      display: none;
+      position: absolute;
+      background: white;
+      border: 1px solid #ddd;
+      padding: 10px;
+      top: 22px;
+      min-width: 150px;
+      z-index: 30;
+    }
+    .dropdown-area:hover .dropdown-box { display: block; }
+
+    /* PRODUCT GRID */
+    .section { padding: 40px; }
+    .section-title {
+      font-size: 22px;
+      font-weight: bold;
+      margin-bottom: 25px;
+      border-bottom: 2px solid #b303ff;
+      display: inline-block;
+      padding-bottom: 6px;
+    }
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(4,1fr);
+      gap: 25px;
+    }
+    .product-card {
+      border: 1px solid #feb0ed;
+      border-radius: 4px;
+      padding: 15px;
+      text-align: center;
+      background: #fff;
+      position: relative;
+    }
+    .badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: #f1c40f;
+      padding: 4px 8px;
+      font-weight: bold;
+      font-size: 12px;
+    }
+    .product-card img {
+      width:100%;
+      height:300px;
+      object-fit:cover;
+      margin-bottom:10px;
+    }
+    .price .new { color: red; font-weight: bold; }
+    .price .old { text-decoration: line-through; color:#999; font-size:13px; }
+    .btn-cart {
+      width: 100%;
+      padding: 10px 0;
+      border: 1px solid #ddd;
+      background: #fff;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    .btn-cart:hover { background: #fab9f9; }
+  </style>
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <div class="top-bar">
+    <div class="location-box">
+      Дэлгүүрийн байршил
+      <div class="location-dropdown">
+        • Central mall <br>
+      </div>
+    </div>
+    <span>Тусламж</span>
+  </div>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="logo">ТАНЫ <span>НОМ</span></div>
+    <div class="cart" id="cart">
+      🧺 МИНИЙ САГС <sup id="cart-count">0</sup>
+      <div class="cart-dropdown" id="cart-dropdown">
+        <div id="cart-items"><p>Сагс хоосон</p></div>
+        <hr>
+        <div id="checkout-section" style="display:none;">
+          <p>Нийт дүн: <span id="cart-total">0₮</span></p>
+          <p>Гэрийн хаяг:</p>
+          <input type="text" id="address" placeholder="Хаяг оруулна уу" style="width:100%; margin-bottom:10px;">
+          <p>Төлбөрийн арга:</p>
+          <select id="payment" style="width:100%; margin-bottom:10px;">
+            <option value="card">Карт</option>
+            <option value="cash">Бэлнээр</option>
+            <option value="online">Онлайн төлбөр</option>
+          </select>
+          <button id="place-order" style="width:100%; padding:10px; background:#28a745; color:white; border:none; cursor:pointer;">Захиалга батлах</button>
+        </div>
+        <p id="order-success" style="color:green; font-weight:bold; display:none;">Захиалга амжилттай баталгаажлаа!</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- NAV -->
+  <nav class="nav">
+    <div>
+    <a href="нүүр.html">НҮҮР</a>
+      <a href="хүний.html">ХҮНИЙ ХӨГЖЛИЙН НОМ</a>
+      <a href="хүүхдийн.html">ХҮҮХДИЙН НОМ</a>
+      <a href="үлгэр.html">ҮЛГЭРИЙН НОМ</a>
+      <a href="хайр.html">ХАЙРЫН НОМ </a>
+      <a href="дайн.html">ДАЙН ТУЛААНЫ НОМ</a>
+      <a href="байгаль.html">БАЙГАЛЬ ОРЧИН</a>
+      <a href="тоглоом.html">ТОГЛООМ</a>
+    </div>
+    <div>
+      <div class="dropdown-area">
+        <span class="dropdown-btn">БЭСТСЕЛЛЕР</span>
+        <div class="dropdown-box">Бэстселлер жагсаалт</div>
+      </div>
+      <div class="dropdown-area">
+        <span class="dropdown-btn">ШИНЭ НОМ</span>
+        <div class="dropdown-box">Шинэ номнууд</div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- PRODUCT GRID -->
+  <section class="section">
+    <div class="section-title">ХҮҮХДИЙН НОМ</div>
+    <div class="product-grid">
+
+      <div class="product-card" data-price="29100">
+        <span class="badge">ШИНЭ</span>
+        <img src="чөлөөлөх дайн.jpg" alt="">
+        <div class="product-title">1945 чөлөөлөх дайн</div>
+        <div class="price"><span class="new">25,500₮</span> <span class="old">28,000₮</span></div>
+        <button class="btn-cart">Сагсанд хийх</button>
+      </div>
+
+      <div class="product-card" data-price="33950">
+        <span class="badge">ШИНЭ</span>
+        <img src="энх.jpg" alt="">
+        <div class="product-title">Дайн ба энх</div>
+        <div class="price"> <span class="old">15,000₮</span></div>
+        <button class="btn-cart">Сагсанд хийх</button>
+      </div>
+
+      <div class="product-card" data-price="33950">
+        <img src="дэлхийн.jpg" alt="">
+        <div class="product-title">Дэлхийн дайн</div>
+        <div class="price"> <span class="old">28,000₮</span></div>
+        <button class="btn-cart">Сагсанд хийх</button>
+      </div>
+
+      <div class="product-card" data-price="33950">
+        <span class="badge">ШИНЭ</span>
+        <img src="чимээгүй дайн.jpg" alt="">
+        <div class="product-title">Чимээгүй дайн</div>
+        <div class="price"><span class="new">22,500₮</span> <span class="old">28,000₮</span></div>
+        <button class="btn-cart">Сагсанд хийх</button>
+      </div>
+
+    </div>
+  </section>
+
+  <script>
+    let cart = [];
+    const cartCountEl = document.getElementById("cart-count");
+    const cartItemsEl = document.getElementById("cart-items");
+    const cartDropdown = document.getElementById("cart-dropdown");
+    const checkoutSection = document.getElementById("checkout-section");
+    const cartTotalEl = document.getElementById("cart-total");
+    const orderSuccess = document.getElementById("order-success");
+
+    document.getElementById("cart").addEventListener("click", (e) => {
+      if(!e.target.closest("#address") && !e.target.closest("#payment") && !e.target.closest("#place-order") && !e.target.classList.contains("btn-cart") && !e.target.classList.contains("cart-item")) {
+        cartDropdown.style.display = cartDropdown.style.display === "block" ? "none" : "block";
+      }
+    });
+
+    document.querySelectorAll(".btn-cart").forEach(btn => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const card = btn.closest(".product-card");
+        const title = card.querySelector(".product-title").innerText;
+        const price = parseInt(card.dataset.price);
+
+        let existing = cart.find(item => item.title === title);
+        if (existing) { existing.qty++; } 
+        else { cart.push({ title, price, qty: 1 }); }
+
+        updateCart();
+      });
+    });
+
+    function updateCart() {
+      cartItemsEl.innerHTML = "";
+      let totalQty = 0;
+      let totalPrice = 0;
+
+      if(cart.length === 0) {
+        cartItemsEl.innerHTML = "<p>Сагс хоосон</p>";
+        checkoutSection.style.display = "none";
+        orderSuccess.style.display = "none";
+      } else {
+        cart.forEach((item, index) => {
+          totalQty += item.qty;
+          totalPrice += item.price * item.qty;
+          const div = document.createElement("div");
+          div.className = "cart-item";
+          div.innerHTML = `<span>${item.title} x${item.qty}</span>
+            <span>${(item.price*item.qty).toLocaleString()}₮ <button data-index="${index}">✖</button></span>`;
+          cartItemsEl.appendChild(div);
+        });
+        checkoutSection.style.display = "block";
+        cartTotalEl.innerText = totalPrice.toLocaleString() + "₮";
+
+        document.querySelectorAll(".cart-item button").forEach(btn => {
+          btn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const idx = btn.dataset.index;
+            cart.splice(idx,1);
+            updateCart();
+          });
+        });
+      }
+      cartCountEl.innerText = totalQty;
+    }
+
+    document.getElementById("place-order").addEventListener("click", (e)=>{
+      e.stopPropagation();
+      const address = document.getElementById("address").value.trim();
+      if(!address){ alert("Гэрийн хаяг оруулна уу!"); return; }
+
+      orderSuccess.style.display = "block";
+      cart = [];
+      updateCart();
+      document.getElementById("address").value = "";
+      document.getElementById("payment").selectedIndex = 0;
+      orderSuccess.innerText = "Захиалга амжилттай баталгаажлаа!";
+    });
+  </script>
+
+</body>
+</html>
